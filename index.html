@@ -152,6 +152,66 @@
             border-color: color-mix(in srgb, var(--accent) 20%, transparent);
         }
 
+        /* ---- Technical card index & status pill ---- */
+        .project-index {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-variant-numeric: tabular-nums;
+            color: var(--muted);
+            opacity: 0.75;
+        }
+        .status-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.12rem 0.45rem;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            background: var(--tag-bg);
+            white-space: nowrap;
+        }
+        .status-pill-live {
+            color: var(--accent);
+            border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+            background: color-mix(in srgb, var(--accent) 8%, transparent);
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            background: var(--fg);
+            color: var(--bg);
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        .btn-primary:hover { opacity: 0.88; }
+        .btn-primary:active { transform: scale(0.98); }
+
+        /* ---- Project filter pills ---- */
+        .filter-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+        .filter-pill:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 20%, transparent); }
+        .filter-pill.active {
+            color: var(--accent);
+            border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+            background: color-mix(in srgb, var(--accent) 10%, transparent);
+        }
+
         /* ---- Link arrow ---- */
         .arrow-link {
             display: inline-flex;
@@ -428,13 +488,13 @@
     <div class="relative z-10">
 
         <!-- ============ HERO ============ -->
-        <section class="min-h-screen flex items-center pt-14 relative overflow-hidden" id="hero">
+        <section class="min-h-[100dvh] flex items-center pt-14 relative overflow-hidden" id="hero">
             <!-- 3D Perspective Grid -->
             <div class="perspective-grid">
                 <canvas id="grid-canvas"></canvas>
             </div>
 
-            <div class="max-w-3xl mx-auto px-6 w-full py-24 hero-3d-wrapper">
+            <div class="max-w-3xl mx-auto px-6 w-full py-20 hero-3d-wrapper">
                 <div class="hero-3d-content" id="hero-3d">
 
                     <div class="flex items-center gap-2.5 mb-8 fade-section depth-1">
@@ -454,7 +514,10 @@
                         <span class="text-theme-fg">ChannelBlend Technologies</span>.
                     </p>
 
-                    <div class="flex items-center gap-5 fade-section depth-1">
+                    <div class="flex flex-wrap items-center gap-5 fade-section depth-1">
+                        <a href="#work" class="btn-primary cursor-pointer">
+                            View work <span aria-hidden="true">&darr;</span>
+                        </a>
                         <a href="mailto:abhisheknaik1112@gmail.com" class="arrow-link text-sm text-theme-fg hover:text-theme-accent transition-colors cursor-pointer">
                             Get in touch <span class="text-theme-accent">&#8599;</span>
                         </a>
@@ -478,33 +541,79 @@
         <section id="work" class="py-24 parallax-section">
             <div class="max-w-3xl mx-auto px-6">
 
-                <p class="text-theme-muted text-sm mb-10 max-w-md fade-section">
-                    I solve hard problems with clean code.
-                    Here's a selection of recent work — full-stack apps with real users, live deployments, and measurable impact.
+                <h2 class="text-lg font-medium text-theme-fg mb-2 fade-section">Selected Work</h2>
+                <p class="text-theme-muted text-sm mb-6 max-w-md fade-section">
+                    Four flagship systems followed by three earlier shipped apps — live deployments, MCP tools, and test-first backends.
                 </p>
+
+                <div class="flex flex-wrap items-center gap-2 mb-8 fade-section" role="tablist" aria-label="Filter projects">
+                    <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All (7)</button>
+                    <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false">AI &amp; Search (3)</button>
+                    <button type="button" class="filter-pill" data-filter="fullstack" aria-pressed="false">Full-Stack (4)</button>
+                </div>
 
                 <div class="grid gap-4 fade-section">
 
-                    <!-- FreshGraph -->
-                    <div class="project-card group relative">
+                    <!-- 01 · Varam -->
+                    <div class="project-card group relative" data-category="fullstack">
+                        <a href="https://varam.abhisheknaik1112.workers.dev" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="Varam — open live demo"></a>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="project-index">01</span>
+                                <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">Varam</h3>
+                                <span class="status-pill status-pill-live">Live</span>
+                            </div>
+                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">&#8599;</span>
+                        </div>
+                        <p class="text-theme-muted text-sm leading-relaxed mb-4">
+                            Indian wedding micro-site &amp; multi-goal <em>shagun</em> registry (Dev MVP with
+                            sandbox payment/KYC adapters) — 1-tap RSVPs, Bank UTR receipts, Digital Shagun Ledger,
+                            and Admin KYC flows. Runs in Demo or Live D1 mode on Cloudflare's edge.
+                        </p>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="tag">React 19</span>
+                                <span class="tag">Hono</span>
+                                <span class="tag">Cloudflare Workers</span>
+                                <span class="tag">D1 / Drizzle</span>
+                            </div>
+                            <a href="https://github.com/AbhishekNaik1112/VARAM" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer shrink-0" aria-label="View source on GitHub">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            </a>
+                        </div>
+                        <div class="card-extra">
+                            <div class="card-extra-inner"><div class="card-extra-stats">
+                                <div class="card-stat"><span class="card-stat-value">62 tests</span><span class="card-stat-label">CI via GitHub Actions</span></div>
+                                <div class="card-stat"><span class="card-stat-value">Dev MVP</span><span class="card-stat-label">Sandbox Cashfree / KYC</span></div>
+                                <div class="card-stat"><span class="card-stat-value">Edge</span><span class="card-stat-label">Cloudflare Workers + D1</span></div>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <!-- 02 · FreshGraph -->
+                    <div class="project-card group relative" data-category="ai">
                         <a href="https://github.com/AbhishekNaik1112/freshgraph" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="FreshGraph — open project"></a>
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">FreshGraph</h3>
-                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">&#8599;</span>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="project-index">02</span>
+                                <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">FreshGraph</h3>
+                                <span class="status-pill">CLI &middot; MCP</span>
+                            </div>
+                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">&#8599;</span>
                         </div>
                         <p class="text-theme-muted text-sm leading-relaxed mb-4">
                             CPU-light, deterministic-first CLI, SARIF v2.1.0 CI gate and stdio MCP
                             server that audits AI agent and RAG knowledge bases for usage-weighted
                             staleness and cross-document contradictions — offline for $0.
                         </p>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="tag">Python</span>
                                 <span class="tag">MCP</span>
                                 <span class="tag">SARIF</span>
                                 <span class="tag">bm25s</span>
                             </div>
-                            <a href="https://github.com/AbhishekNaik1112/freshgraph" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer" aria-label="View source on GitHub">
+                            <a href="https://github.com/AbhishekNaik1112/freshgraph" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer shrink-0" aria-label="View source on GitHub">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                             </a>
                         </div>
@@ -517,88 +626,105 @@
                         </div>
                     </div>
 
-                    <!-- Knowledge Atlas -->
-                    <div class="project-card group relative">
+                    <!-- 03 · Knowledge Atlas -->
+                    <div class="project-card group relative" data-category="ai">
                         <a href="https://knowledge-atlas-xani.onrender.com" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="Knowledge Atlas — open live demo"></a>
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">Knowledge Atlas</h3>
-                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">&#8599;</span>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="project-index">03</span>
+                                <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">Knowledge Atlas</h3>
+                                <span class="status-pill status-pill-live">Live</span>
+                            </div>
+                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">&#8599;</span>
                         </div>
                         <p class="text-theme-muted text-sm leading-relaxed mb-4">
-                            REST API, MCP server, and web UI over a Markdown knowledge graph. Ingests Open
-                            Knowledge Format bundles into Postgres, then serves full-text, semantic
-                            and hybrid search across them. Built test-first.
+                            REST API, hosted MCP server, and web UI over a Markdown knowledge graph. Ingests
+                            Open Knowledge Format bundles into Postgres with weighted FTS, asymmetric Gemini
+                            embeddings, and hybrid RRF search. Built test-first.
                         </p>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="tag">FastAPI</span>
                                 <span class="tag">PostgreSQL</span>
                                 <span class="tag">pgvector</span>
                                 <span class="tag">htmx</span>
                             </div>
-                            <a href="https://github.com/AbhishekNaik1112/knowledge-atlas" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer" aria-label="View source on GitHub">
+                            <a href="https://github.com/AbhishekNaik1112/knowledge-atlas" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer shrink-0" aria-label="View source on GitHub">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                             </a>
                         </div>
                         <div class="card-extra">
                             <div class="card-extra-inner"><div class="card-extra-stats">
                                 <div class="card-stat"><span class="card-stat-value">180 tests</span><span class="card-stat-label">Built test-first (TDD)</span></div>
-                                <div class="card-stat"><span class="card-stat-value">Hybrid</span><span class="card-stat-label">RRF over FTS + vectors</span></div>
-                                <div class="card-stat"><span class="card-stat-value">Live</span><span class="card-stat-label">Deployed on Render + Neon</span></div>
+                                <div class="card-stat"><span class="card-stat-value">Hybrid</span><span class="card-stat-label">RRF over weighted FTS + vectors</span></div>
+                                <div class="card-stat"><span class="card-stat-value">Live</span><span class="card-stat-label">Render + Neon + GitHub OAuth</span></div>
                             </div></div>
                         </div>
                     </div>
 
-                    <!-- RankForge -->
-                    <div class="project-card group relative">
+                    <!-- 04 · RankForge -->
+                    <div class="project-card group relative" data-category="ai">
                         <a href="https://github.com/AbhishekNaik1112/RankForge" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="RankForge — open project"></a>
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">RankForge</h3>
-                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">&#8599;</span>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="project-index">04</span>
+                                <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">RankForge</h3>
+                                <span class="status-pill">Desktop &middot; v0.4.0</span>
+                            </div>
+                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">&#8599;</span>
                         </div>
                         <p class="text-theme-muted text-sm leading-relaxed mb-4">
                             Local-first desktop engine for semantic + keyword search across your own
-                            files — PDFs, docs, slides and images — ranked by a hybrid relevance model
-                            built on CLIP embeddings and pgvector.
+                            files — PDFs, docs, slides and images — with OCR, reranking, auto-updates,
+                            and a hybrid model built on CLIP embeddings and pgvector.
                         </p>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="tag">Electron</span>
                                 <span class="tag">React 19</span>
                                 <span class="tag">FastAPI</span>
                                 <span class="tag">pgvector</span>
                             </div>
-                            <a href="https://github.com/AbhishekNaik1112/RankForge" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer" aria-label="View source on GitHub">
+                            <a href="https://github.com/AbhishekNaik1112/RankForge" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer shrink-0" aria-label="View source on GitHub">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                             </a>
                         </div>
                         <div class="card-extra">
                             <div class="card-extra-inner"><div class="card-extra-stats">
-                                <div class="card-stat"><span class="card-stat-value">Hybrid</span><span class="card-stat-label">Semantic + keyword + graph</span></div>
+                                <div class="card-stat"><span class="card-stat-value">v0.4.0</span><span class="card-stat-label">OCR, reranker &amp; auto-update</span></div>
                                 <div class="card-stat"><span class="card-stat-value">CLIP</span><span class="card-stat-label">512-d embeddings</span></div>
-                                <div class="card-stat"><span class="card-stat-value">Local-first</span><span class="card-stat-label">Runs fully on-device</span></div>
+                                <div class="card-stat"><span class="card-stat-value">Local-first</span><span class="card-stat-label">Semantic + keyword + graph</span></div>
                             </div></div>
                         </div>
                     </div>
 
-                    <!-- VozEngine -->
-                    <div class="project-card group relative">
-                        <a href="https://github.com/AbhishekNaik1112/VozEngine" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="VozEngine — open project"></a>
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">VozEngine</h3>
-                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">&#8599;</span>
+                    <div id="more-work-divider" class="pt-4 pb-1 flex items-center gap-3">
+                        <span class="text-xs font-mono text-theme-muted">More shipped apps</span>
+                        <div class="divider flex-1"></div>
+                    </div>
+
+                    <!-- 05 · VozEngine -->
+                    <div class="project-card group relative" data-category="fullstack">
+                        <a href="https://voz-engine.vercel.app" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="VozEngine — open live demo"></a>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="project-index">05</span>
+                                <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">VozEngine</h3>
+                                <span class="status-pill status-pill-live">Live</span>
+                            </div>
+                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">&#8599;</span>
                         </div>
                         <p class="text-theme-muted text-sm leading-relaxed mb-4">
                             Voice-to-code tool that transforms spoken ideas into functional code.
                             Makes programming accessible to developers with physical disabilities.
                         </p>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="tag">TypeScript</span>
                                 <span class="tag">React</span>
-                                <span class="tag">Voice API</span>
+                                <span class="tag">Web Speech API</span>
                             </div>
-                            <a href="https://github.com/AbhishekNaik1112/VozEngine" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer" aria-label="View source on GitHub">
+                            <a href="https://github.com/AbhishekNaik1112/VozEngine" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer shrink-0" aria-label="View source on GitHub">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                             </a>
                         </div>
@@ -611,26 +737,29 @@
                         </div>
                     </div>
 
-                    <!-- FraudLens -->
-                    <div class="project-card group relative">
+                    <!-- 06 · FraudLens -->
+                    <div class="project-card group relative" data-category="fullstack">
                         <a href="https://fraudlens.vercel.app" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="FraudLens — open live demo"></a>
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">FraudLens</h3>
-                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">&#8599;</span>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="project-index">06</span>
+                                <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">FraudLens</h3>
+                                <span class="status-pill status-pill-live">Live</span>
+                            </div>
+                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">&#8599;</span>
                         </div>
                         <p class="text-theme-muted text-sm leading-relaxed mb-4">
-                            Fraud-detection dashboard that monitors malicious apps and URLs in
-                            real time, with 30-day trend analytics and a Gemini-AI assistant for
-                            analyst queries.
+                            Dashboard for tracking flagged apps and URLs with 30-day trend charts,
+                            block/report/investigate actions, and a Gemini assistant for analyst queries.
                         </p>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="tag">Next.js</span>
                                 <span class="tag">Zustand</span>
                                 <span class="tag">MongoDB</span>
                                 <span class="tag">Gemini AI</span>
                             </div>
-                            <a href="https://github.com/AbhishekNaik1112/FraudLens" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer" aria-label="View source on GitHub">
+                            <a href="https://github.com/AbhishekNaik1112/FraudLens" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer shrink-0" aria-label="View source on GitHub">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                             </a>
                         </div>
@@ -638,30 +767,34 @@
                             <div class="card-extra-inner"><div class="card-extra-stats">
                                 <div class="card-stat"><span class="card-stat-value">Real-time</span><span class="card-stat-label">Live SWR monitoring</span></div>
                                 <div class="card-stat"><span class="card-stat-value">Gemini AI</span><span class="card-stat-label">Analyst assistant</span></div>
-                                <div class="card-stat"><span class="card-stat-value">RBAC</span><span class="card-stat-label">Admin & Analyst roles</span></div>
+                                <div class="card-stat"><span class="card-stat-value">RBAC</span><span class="card-stat-label">Admin &amp; Analyst roles</span></div>
                             </div></div>
                         </div>
                     </div>
 
-                    <!-- Medisure -->
-                    <div class="project-card group relative">
+                    <!-- 07 · Medisure -->
+                    <div class="project-card group relative" data-category="fullstack">
                         <a href="https://claims-management-system-client.vercel.app" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="Medisure — open live demo"></a>
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">Medisure</h3>
-                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">&#8599;</span>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="project-index">07</span>
+                                <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">Medisure</h3>
+                                <span class="status-pill status-pill-live">Live</span>
+                            </div>
+                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">&#8599;</span>
                         </div>
                         <p class="text-theme-muted text-sm leading-relaxed mb-4">
                             Full-stack insurance claims management. Patients submit claims,
                             insurers review and process them. JWT auth, REST API, role-based access.
                         </p>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="tag">React</span>
                                 <span class="tag">NestJS</span>
                                 <span class="tag">MongoDB</span>
                                 <span class="tag">JWT</span>
                             </div>
-                            <a href="https://github.com/AbhishekNaik1112/Medisure" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer" aria-label="View source on GitHub">
+                            <a href="https://github.com/AbhishekNaik1112/Medisure" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer shrink-0" aria-label="View source on GitHub">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                             </a>
                         </div>
@@ -670,37 +803,6 @@
                                 <div class="card-stat"><span class="card-stat-value">RBAC</span><span class="card-stat-label">Role-based access</span></div>
                                 <div class="card-stat"><span class="card-stat-value">REST</span><span class="card-stat-label">Full CRUD API</span></div>
                                 <div class="card-stat"><span class="card-stat-value">JWT</span><span class="card-stat-label">Secure auth flow</span></div>
-                            </div></div>
-                        </div>
-                    </div>
-
-                    <!-- GradeFlow -->
-                    <div class="project-card group relative">
-                        <a href="https://github.com/AbhishekNaik1112/GradeFlow" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 cursor-pointer" aria-label="GradeFlow — open project"></a>
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-medium text-theme-fg group-hover:text-theme-accent transition-colors">GradeFlow</h3>
-                            <span class="text-theme-muted text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">&#8599;</span>
-                        </div>
-                        <p class="text-theme-muted text-sm leading-relaxed mb-4">
-                            AI-powered study tracker with Xenova Transformers. Smart notifications
-                            for deadlines boosted user productivity by 40%. AI Hackathon finalist.
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="tag">Next.js</span>
-                                <span class="tag">Node.js</span>
-                                <span class="tag">MongoDB</span>
-                                <span class="tag">AI/ML</span>
-                            </div>
-                            <a href="https://github.com/AbhishekNaik1112/GradeFlow" target="_blank" rel="noopener noreferrer" class="relative z-10 text-theme-muted hover:text-theme-fg transition-colors cursor-pointer" aria-label="View source on GitHub">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                            </a>
-                        </div>
-                        <div class="card-extra">
-                            <div class="card-extra-inner"><div class="card-extra-stats">
-                                <div class="card-stat"><span class="card-stat-value">+40%</span><span class="card-stat-label">Productivity boost</span></div>
-                                <div class="card-stat"><span class="card-stat-value">Xenova</span><span class="card-stat-label">AI Transformers</span></div>
-                                <div class="card-stat"><span class="card-stat-value">Finalist</span><span class="card-stat-label">AI Hackathon</span></div>
                             </div></div>
                         </div>
                     </div>
@@ -728,10 +830,10 @@
                         <div class="space-y-4 text-theme-muted text-[15px] leading-relaxed">
                             <p>
                                 I've been building for the web since 2023 —
-                                <span class="text-theme-fg">180+ public repositories</span>, from voice-powered
+                                <span class="text-theme-fg">184 public repositories</span>, from voice-powered
                                 coding tools to local-first semantic search engines. Lately most of my
-                                time goes to LLM agent systems and the evaluation harnesses that keep
-                                them honest.
+                                time goes to LLM agent systems, MCP tooling, and the evaluation harnesses
+                                that keep them honest.
                             </p>
                             <p>
                                 Until Oct 2026 I was a Full-Stack Engineer Intern at <span class="text-theme-fg">ChannelBlend Technologies</span>,
@@ -772,7 +874,7 @@
                         <div class="space-y-5 text-sm">
                             <div>
                                 <p class="text-theme-muted font-mono text-xs mb-2 uppercase tracking-wider">Languages</p>
-                                <p class="text-theme-fg leading-relaxed">JavaScript, TypeScript, Python, C++</p>
+                                <p class="text-theme-fg leading-relaxed">TypeScript, JavaScript, Python, Elixir, SQL, C++</p>
                             </div>
                             <div>
                                 <p class="text-theme-muted font-mono text-xs mb-2 uppercase tracking-wider">Frontend</p>
@@ -780,15 +882,15 @@
                             </div>
                             <div>
                                 <p class="text-theme-muted font-mono text-xs mb-2 uppercase tracking-wider">Backend</p>
-                                <p class="text-theme-fg leading-relaxed">Node.js, NestJS, FastAPI, Elixir/Phoenix, Django</p>
+                                <p class="text-theme-fg leading-relaxed">Node.js, NestJS, FastAPI, Hono, Elixir/Phoenix, Django</p>
                             </div>
                             <div>
                                 <p class="text-theme-muted font-mono text-xs mb-2 uppercase tracking-wider">Data</p>
-                                <p class="text-theme-fg leading-relaxed">MongoDB, PostgreSQL, pgvector, Postgres FTS, Prisma, Redis, Firebase</p>
+                                <p class="text-theme-fg leading-relaxed">PostgreSQL, pgvector, Postgres FTS, D1, Drizzle, Prisma, MongoDB, Redis</p>
                             </div>
                             <div>
-                                <p class="text-theme-muted font-mono text-xs mb-2 uppercase tracking-wider">DevOps</p>
-                                <p class="text-theme-fg leading-relaxed">Docker, GCP, Git, CI/CD</p>
+                                <p class="text-theme-muted font-mono text-xs mb-2 uppercase tracking-wider">DevOps &amp; QA</p>
+                                <p class="text-theme-fg leading-relaxed">Cloudflare Workers, Docker, GCP, GitHub Actions, Pytest, Playwright</p>
                             </div>
                             <div>
                                 <p class="text-theme-muted font-mono text-xs mb-2 uppercase tracking-wider">AI / ML</p>
@@ -807,7 +909,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <i data-lucide="zap" class="w-3.5 h-3.5 text-theme-accent"></i>
-                                <span>AI Hackathon finalist</span>
+                                <span>AI Hackathon finalist (GradeFlow)</span>
                             </div>
                         </div>
                     </div>
@@ -1026,7 +1128,7 @@
         document.querySelectorAll('.fade-section').forEach(el => fadeObserver.observe(el));
 
         // ===== TYPING ANIMATION =====
-        const words = ['fullstack systems.', 'AI agent systems.', 'evaluation harnesses.', 'multi-tenant backends.', 'clean interfaces.'];
+        const words = ['fullstack systems.', 'AI agent systems.', 'MCP tools.', 'evaluation harnesses.', 'edge web apps.'];
         let wi = 0, ci = 0, deleting = false;
         const typedEl = document.getElementById('typed');
 
@@ -1158,19 +1260,24 @@
             });
         });
 
-        // ===== SCROLL PARALLAX =====
-        function scrollParallax() {
-            const scrollY = window.scrollY;
-            document.querySelectorAll('.parallax-section').forEach(section => {
-                const rect = section.getBoundingClientRect();
-                const center = rect.top + rect.height / 2;
-                const viewCenter = window.innerHeight / 2;
-                const offset = (center - viewCenter) / window.innerHeight;
-                section.style.transform = `perspective(1200px) rotateX(${offset * 1.5}deg) translateZ(${-Math.abs(offset) * 10}px)`;
+        // ===== PROJECT FILTER =====
+        const filterBtns = document.querySelectorAll('.filter-pill');
+        const projectCards = document.querySelectorAll('.project-card[data-category]');
+        const moreDivider = document.getElementById('more-work-divider');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+                projectCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+                });
+                if (moreDivider) moreDivider.style.display = (filter === 'all') ? '' : 'none';
             });
-            requestAnimationFrame(scrollParallax);
-        }
-        scrollParallax();
+        });
 
         // ===== NAV ACTIVE STATE =====
         const sections = document.querySelectorAll('section[id]');
